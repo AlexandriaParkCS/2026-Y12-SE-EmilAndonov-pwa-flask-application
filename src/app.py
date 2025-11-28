@@ -8,8 +8,11 @@ from flask_wtf import CSRFProtect
 from flask_csp.csp import csp_header
 
 from sqldb import SqlDb
+
 # OR
 # from ormdb import OrmDb
+
+# This is my importangt change
 
 log = logging.getLogger(__name__)
 logging.basicConfig(
@@ -28,6 +31,7 @@ app.secret_key = b"G6z115u8WnfQ0UIJ"  # To get a unique basic 16 key: https://ac
 
 csrf = CSRFProtect(app)
 
+
 # Redirect index.html to domain root for consistent UX
 @app.route("/index", methods=["GET"])
 @app.route("/index.htm", methods=["GET"])
@@ -36,6 +40,7 @@ csrf = CSRFProtect(app)
 @app.route("/index.html", methods=["GET"])
 def root():
     return redirect("/", 302)
+
 
 @app.route("/", methods=["POST", "GET"])
 @csp_header(
@@ -61,9 +66,11 @@ def root():
 def index():
     return render_template("/index.html")
 
+
 @app.route("/privacy.html", methods=["GET"])
 def privacy():
     return render_template("/privacy.html")
+
 
 @app.route("/form.html", methods=["POST", "GET"])
 def form():
@@ -75,12 +82,14 @@ def form():
     else:
         return render_template("/form.html")
 
+
 # Endpoint for logging CSP violations
 @app.route("/csp_report", methods=["POST"])
 @csrf.exempt
 def csp_report():
     app.logger.critical(request.data)
     return "done"
+
 
 if __name__ == "__main__":
     # app.logger.debug("Started")
